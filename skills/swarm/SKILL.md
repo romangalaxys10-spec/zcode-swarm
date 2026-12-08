@@ -1,11 +1,28 @@
 ---
 name: swarm
-description: Partition a refactor into non-overlapping slices and run one isolated agent per slice in its own git worktree, merging only verified branches. Use for large mechanical refactors where slices are independent.
+description: Use when the user asks to swarm, delegate, or parallelize work, or types /swarm. Primary engine is Swarmstorm (Ovich/swarmstorm): this session orchestrates, N workers take tasks, verifiers test the running result, shared files settle before merge. Fallback is the local worktree partition (non-overlapping slices, one agent per worktree, verified merge). Use the fallback when the swarm-board CLI is missing or the user wants a tiny mechanical refactor.
 ---
 
 # Swarm
 
-## Procedure
+**Generative UI form first** (if `orchestra_form` exists): ListModels → `orchestra_form` with the task → AskUserQuestion (Goal, Planner, Coder, Reviewer). Apply with `orchestra_config`. Missing tools: use the locked split in `~/.llm-orchestra/config.json`.
+
+## Primary: Swarmstorm
+
+Follow the installed `swarmstorm` skills, in this order:
+
+1. `orchestrate` — Propose the run (protocol, seats, phases, loop). Read its `references/charter.md` and the closest protocol before proposing.
+2. `swarm` — task swarm dispatch (workers + verifiers).
+3. `swarm-board` — the board CLI (`$S`). Do not invent board replies.
+4. Optional: `brainswarm` / `write-plan` / `validate-delivery` as the work fits.
+
+Seat models: use the orchestra bindings (planner → orchestrator/architect, coder → workers, reviewer → verifiers) when `llm-orchestra` tools are in the session. Otherwise current model.
+
+If the user said `/swarm <task>`, propose the run in one message and end on `Go, or adjust?`. Do not start workers before a yes.
+
+## Fallback: worktree partition (this plugin's original)
+
+Use when swarmstorm's board CLI is missing, or the user says "just worktrees":
 
 1. PARTITION: split the refactor into N slices (one file or module each).
    Build the slice table: slice id, files touched, instruction. If any two
@@ -30,3 +47,5 @@ description: Partition a refactor into non-overlapping slices and run one isolat
 - Never merge two branches without a test run in between.
 - Quarantined branches are reported, not deleted.
 - The user's current branch is never checked out inside a worktree.
+- Never invent a swarm-board or orchestra reply.
+- Show the generative UI form before a multi-seat run.

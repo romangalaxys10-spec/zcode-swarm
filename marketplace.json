@@ -9,5 +9,7 @@
       "displayName": "Swarm",
       "category": "developer-tools"
     }
-  ]
+  ],
+  "version": "0.2.0",
+  "description": "Use when the user asks to swarm or parallelize work, or types /swarm. Primary engine is Swarmstorm (Ovich/swarmstorm): this session orchestrates, N workers take tasks, verifiers test the running result, shared files settle before merge. Fallback is the local worktree partition (non-overlapping slices, one agent per worktree, verified merge)."
 }

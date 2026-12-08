@@ -13,6 +13,7 @@ the merge gate keeps a broken slice from poisoning the branch.
 
 | Step | What happens |
 |------|--------------|
+| Primary engine | Swarmstorm (orchestrate/swarm/swarm-board) proposes the run, workers take tasks, verifiers test the result |
 | Partition | Slices of one file or module each; same-file collisions refuse the run |
 | Isolate | One worktree and one fresh subagent per slice, max 4 concurrent |
 | Verify | Each slice's tests run in its worktree; failures quarantine the branch |
