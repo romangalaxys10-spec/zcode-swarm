@@ -28,8 +28,7 @@ Use when swarmstorm's board CLI is missing, or the user says "just worktrees":
    Build the slice table: slice id, files touched, instruction. If any two
    slices touch the same file, REFUSE and tell the user which files collide.
    Max N = 4 concurrent.
-2. WORKTREE per slice: `python3 skills/swarm/scripts/worktree_tool.py create
-   --repo . --branch swarm/<slice-id>` (creates and checks out the worktree).
+2. WORKTREE per slice: `python3 "${ZCODE_PLUGIN_ROOT:-$HOME/.zcode/workspace/default/plugins/swarm}/skills/swarm/scripts/worktree_tool.py" create --repo . --branch swarm/<slice-id>` (creates and checks out the worktree).
 3. AGENT per slice: one fresh subagent, self-contained brief: the slice
    instruction, the exact files it may touch, the worktree path, the test
    command, and "touch nothing else".
@@ -49,3 +48,13 @@ Use when swarmstorm's board CLI is missing, or the user says "just worktrees":
 - The user's current branch is never checked out inside a worktree.
 - Never invent a swarm-board or orchestra reply.
 - Show the generative UI form before a multi-seat run.
+
+## Smart routing: ICM / Swarmstorm / Orchestra
+
+When this skill's work is more than a chat reply, follow the `route-icm-swarm` skill (llm-orchestra).
+
+First match wins: combined pipeline+parallel → ICM stages + Swarmstorm workers; sequential resumable → ICM; independent parts → Swarmstorm; multi-model roles → orchestra; trivial → in-chat. Form first on /smart, /fable, /swarm. Skip in /fast. Never invent a board or model reply.
+
+## Generative UI form
+
+Before any multi-model, multi-seat, or pipeline run, show the `gen-ui-form` skill: ListModels → `orchestra_form` (surface `swarm`) → AskUserQuestion → `orchestra_config`. Skip in `/fast` and on trivial one-file tasks. Missing tools: locked split in `~/.llm-orchestra/config.json`.

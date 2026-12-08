@@ -4,8 +4,8 @@
     {
       "name": "swarm",
       "source": "./",
-      "version": "0.1.0",
-      "description": "Parallel fan-out refactoring in isolated git worktrees: the task is partitioned into non-overlapping slices, one fresh subagent works each slice in its own worktree, verified branches merge one at a time with tests re-run after each merge, and failed branches are kept as refs under swarm/ for inspection. Refuses slices that touch the same file; max concurrency 4.",
+      "version": "0.2.0",
+      "description": "Primary engine is Swarmstorm (Ovich/swarmstorm): this session orchestrates, N workers take tasks, verifiers test the running result, shared files settle before merge. Fallback is the local worktree partition (non-overlapping slices, one agent per worktree, verified merge) for tiny mechanical refactors or when the swarm-board CLI is missing.",
       "displayName": "Swarm",
       "category": "developer-tools"
     }
